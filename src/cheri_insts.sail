@@ -384,7 +384,7 @@ function clause execute (CSpecialRW(cd, scr, cs1)) = {
     handle_illegal();
     RETIRE_FAIL
   } else if (needASR & not(pcc_access_system_regs())) then {
-    handle_cheri_cap_exception(CapEx_AccessSystemRegsViolation, 0b1 @ scr);
+    handle_cheri_pcc_exception(CapEx_AccessSystemRegsViolation);
     RETIRE_FAIL
   } else {
     let cs1_val = C(cs1);
